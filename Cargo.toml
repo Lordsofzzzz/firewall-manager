@@ -1,0 +1,50 @@
+[package]
+name = "firewall-manager"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# UI
+relm4 = { version = "0.11.0", features = ["libadwaita"] }
+futures = "0.3"
+# libadwaita is pulled in by relm4, adding it here manually caused the conflict
+
+# Async & runtime
+tokio = { version = "1", features = ["full"] }
+
+# DBus (firewalld)
+zbus = { version = "4", features = ["tokio"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Errors
+anyhow = "1"
+
+# System
+nix = { version = "0.28", features = ["user"] }
+
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Async trait support
+async-trait = "0.1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+glib = "0.22.5"
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

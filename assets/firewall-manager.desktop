@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Firewall Manager
+Comment=Manage firewall rules with a modern GNOME interface
+Exec=firewall-manager
+Icon=firewall-manager
+Terminal=false
+Type=Application
+Categories=Network;Settings;Security;
+Keywords=firewall;iptables;nftables;firewalld;security;
+StartupNotify=true
